@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Снежок — отдельный код со форума</title>
+
+    <!--
+        Полный код снежков, вынесенный из Django-шаблона форума
+        в автономный вид. Никакой зависимости от Django/форума нет.
+
+        Файлы:
+            snow.js  — вся логика снега (канвас, ветер, localStorage)
+            snow.css — стили канваса и кнопки
+    -->
+    <link rel="stylesheet" href="snow.css">
+
+    <style>
+        /* Оформление демо-страницы. К самому снегу отношения не имеет. */
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+        .classic-navbar-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        h1 { margin: 0 0 8px; }
+        p { max-width: min(60ch, 100%); line-height: 1.6; color: #cbd5e1; }
+    </style>
+</head>
+<body>
+
+    <!--
+        Разметка кнопки — та же, что в templates/base.html форума.
+        Класс .classic-navbar-links нужен только для оформления
+        (flex-контейнер), можно убрать.
+    -->
+    <nav class="classic-navbar-links">
+        <button
+            type="button"
+            id="snow-toggle"
+            class="snow-toggle is-on"
+            aria-pressed="true"
+            title="Выключить снег"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="snow-toggle-icon"
+                aria-hidden="true"
+            >
+                <path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/>
+                <path d="M12 6l-2.2-2.2M12 6l2.2-2.2M12 18l-2.2 2.2M12 18l2.2 2.2"/>
+            </svg>
+            <span class="snow-toggle-label">Снежок: Вкл</span>
+        </button>
+    </nav>
+
+    <h1>Снежок</h1>
+    <p>
+        Это автономная страница с кодом снежков, снятым с форума.
+        Нажмите кнопку «Снежок: Вкл/Выкл» в правом верхнем углу —
+        состояние сохраняется в localStorage и переживает перезагрузку.
+    </p>
+
+    <!--
+        Подключение скрипта. На форуме это:
+            {% static 'forum/snow.js' %}?v=20261126a
+    -->
+    <script defer src="snow.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Нормализация переносов строк: в репозитории LF, в рабочей копии Windows — CRLF.
+* text=auto eol=crlf
+
+*.cs text diff=csharp
+*.csproj text
+*.sln text eol=crlf
+*.md text
+*.json text
+*.yml text
+*.yaml text
+*.manifest text
+*.js text
+*.py text
+*.css text
+*.html text
+*.png binary
+*.ico binary

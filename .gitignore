@@ -1,0 +1,69 @@
+# Сборка .NET
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+*.swp
+*~
+
+# Публикация и сборки
+publish/
+dist/
+*.publishsettings
+*.pubxml
+*.nupkg
+*.snupkg
+*.apk
+*.aab
+*.ipa
+
+# Артефакты AOT-компиляции (PublishAot)
+*.aotdata
+*.aotautorefg
+modules/
+*.dll
+*.pdb
+*.exp
+*.lib
+*.iobj
+*.ipdb
+*.obj
+*.ilk
+*.winmd
+*.dylib
+*.so
+
+# Логи и временные файлы
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+CrashDumps/
+*.stackdump
+
+# Настройки приложения (создаются в %AppData%\DesktopSnowOverlay)
+settings.ini
+diagnostics.log
+diagnostics.log.1
+
+# Прочее
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.DS_Store

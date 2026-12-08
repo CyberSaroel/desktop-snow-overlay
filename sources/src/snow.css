@@ -1,0 +1,61 @@
+/* -*- coding: utf-8 -*- */
+/*
+ * Эффект падающего снега.
+ *
+ * Канвас накладывается поверх страницы (fixed), но не перехватывает
+ * клики мыши, поэтому форум остаётся полностью рабочим.
+ */
+
+.snow-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2000;
+    display: none;
+}
+
+.snow-overlay.is-active {
+    display: block;
+}
+
+/* Кнопка «Снежок Вкл/Выкл» в верхней панели. */
+.snow-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: #e5e7eb;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.snow-toggle:hover {
+    color: var(--classic-link-hover, #f8fafc);
+}
+
+.snow-toggle-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    overflow: visible;
+    vertical-align: middle;
+}
+
+/* Подсветка активного состояния — снежинка становится голубой. */
+.snow-toggle.is-on .snow-toggle-icon {
+    color: #7dd3fc;
+}
+
+@media (max-width: 767.98px) {
+    .snow-toggle-label {
+        display: none;
+    }
+}
